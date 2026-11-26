@@ -1,0 +1,85 @@
+// K = 90: top row 90, height 20 rows, width 48 pixels = 3 words.
+// Each screen row has 32 words, so skip 29 words after writing 3 words.
+// While a key is pressed draw black; otherwise clear the same rectangle.
+(LOOP)
+    @KBD
+    D=M
+    @DRAW
+    D;JGT
+
+// CLEAR rectangle
+    @19264
+    D=A
+    @PTR
+    M=D
+    @20
+    D=A
+    @ROWS
+    M=D
+(CLEAR_ROW)
+    @ROWS
+    D=M
+    @LOOP
+    D;JEQ
+    @3
+    D=A
+    @COLS
+    M=D
+(CLEAR_WORD)
+    @PTR
+    A=M
+    M=0
+    @PTR
+    M=M+1
+    @COLS
+    M=M-1
+    D=M
+    @CLEAR_WORD
+    D;JGT
+    @29
+    D=A
+    @PTR
+    M=D+M
+    @ROWS
+    M=M-1
+    @CLEAR_ROW
+    0;JMP
+
+// DRAW rectangle
+(DRAW)
+    @19264
+    D=A
+    @PTR
+    M=D
+    @20
+    D=A
+    @ROWS
+    M=D
+(DRAW_ROW)
+    @ROWS
+    D=M
+    @LOOP
+    D;JEQ
+    @3
+    D=A
+    @COLS
+    M=D
+(DRAW_WORD)
+    @PTR
+    A=M
+    M=-1
+    @PTR
+    M=M+1
+    @COLS
+    M=M-1
+    D=M
+    @DRAW_WORD
+    D;JGT
+    @29
+    D=A
+    @PTR
+    M=D+M
+    @ROWS
+    M=M-1
+    @DRAW_ROW
+    0;JMP

@@ -1,0 +1,12 @@
+CHIP Memory {
+    IN in[16], load, address[15];
+    OUT out[16];
+
+    PARTS:
+    DMux4Way(in=load, sel=address[13..14], a=loadLow, b=loadScreen, c=loadUnused, d=loadKeyboard);
+    // RAM16K occupies 0..16383; screen occupies 16384..24575; keyboard is read-only.
+    RAM16K(in=in, load=loadLow, address=address[0..13], out=ramOut);
+    Screen(in=in, load=loadScreen, address=address[0..12], out=screenOut);
+    Keyboard(out=keyboardOut);
+    Mux4Way16(a=ramOut, b=screenOut, c=ramOut, d=keyboardOut, sel=address[13..14], out=out);
+}
